@@ -13,4 +13,63 @@ private class CarrinhoServiceTest {
     static void carrinhoVazioTemTotalZero() {
         Assert.areEqual(0, CarrinhoService.calcularTotal(new List<CarrinhoService.Item>()), 'sem itens, o total é zero');
     }
+
+    @IsTest
+    static void noveUnidadesNaoTemDesconto() {
+        List<CarrinhoService.Item> itens = new List<CarrinhoService.Item>{
+            new CarrinhoService.Item('Caneta', 9, 10)
+        };
+        Assert.areEqual(90.00, CarrinhoService.calcularTotal(itens), 'abaixo de 10 unidades não há desconto');
+    }
+
+    @IsTest
+    static void dezUnidadesTemCincoPorCento() {
+        List<CarrinhoService.Item> itens = new List<CarrinhoService.Item>{
+            new CarrinhoService.Item('Caneta', 10, 10)
+        };
+        Assert.areEqual(95.00, CarrinhoService.calcularTotal(itens), 'a partir de 10 unidades o desconto é de 5%');
+    }
+
+    @IsTest
+    static void quarentaENoveUnidadesContinuamComCincoPorCento() {
+        List<CarrinhoService.Item> itens = new List<CarrinhoService.Item>{
+            new CarrinhoService.Item('Caneta', 49, 10)
+        };
+        Assert.areEqual(465.50, CarrinhoService.calcularTotal(itens), 'até 49 unidades o desconto é de 5%');
+    }
+
+    @IsTest
+    static void cinquentaUnidadesTemDozePorCento() {
+        List<CarrinhoService.Item> itens = new List<CarrinhoService.Item>{
+            new CarrinhoService.Item('Caneta', 50, 10)
+        };
+        Assert.areEqual(440.00, CarrinhoService.calcularTotal(itens), 'a partir de 50 unidades o desconto é de 12%');
+    }
+
+    @IsTest
+    static void produtosDiferentesNaoSomamParaODesconto() {
+        List<CarrinhoService.Item> itens = new List<CarrinhoService.Item>{
+            new CarrinhoService.Item('Caneta', 6, 10),
+            new CarrinhoService.Item('Caderno', 6, 10)
+        };
+        Assert.areEqual(120.00, CarrinhoService.calcularTotal(itens), 'a soma do carrinho não gera desconto');
+    }
+
+    @IsTest
+    static void descontoValeSomenteParaOItemQueAtingiuAFaixa() {
+        List<CarrinhoService.Item> itens = new List<CarrinhoService.Item>{
+            new CarrinhoService.Item('Caneta', 10, 10),
+            new CarrinhoService.Item('Caderno', 2, 20)
+        };
+        Assert.areEqual(135.00, CarrinhoService.calcularTotal(itens), 'só a caneta recebe desconto');
+    }
+
+    @IsTest
+    static void mesmoProdutoEmDuasLinhasSomaAsQuantidades() {
+        List<CarrinhoService.Item> itens = new List<CarrinhoService.Item>{
+            new CarrinhoService.Item('Caneta', 6, 10),
+            new CarrinhoService.Item('Caneta', 4, 10)
+        };
+        Assert.areEqual(95.00, CarrinhoService.calcularTotal(itens), 'as duas linhas somam 10 unidades do produto');
+    }
 }
