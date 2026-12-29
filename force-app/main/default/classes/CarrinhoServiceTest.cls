@@ -72,4 +72,22 @@ private class CarrinhoServiceTest {
         };
         Assert.areEqual(95.00, CarrinhoService.calcularTotal(itens), 'as linhas do mesmo produto somam para a faixa');
     }
+
+    @IsTest
+    static void cinquentaUnidadesEmDuasLinhasTemDozePorCento() {
+        List<CarrinhoService.Item> itens = new List<CarrinhoService.Item>{
+            new CarrinhoService.Item('Caneta', 30, 10),
+            new CarrinhoService.Item('Caneta', 20, 10)
+        };
+        Assert.areEqual(440.00, CarrinhoService.calcularTotal(itens), 'somando exatamente 50 unidades o desconto é de 12%');
+    }
+
+    @IsTest
+    static void limiteDeDezUnidadesValePorProduto() {
+        List<CarrinhoService.Item> itens = new List<CarrinhoService.Item>{
+            new CarrinhoService.Item('Caneta', 10, 10),
+            new CarrinhoService.Item('Caderno', 9, 10)
+        };
+        Assert.areEqual(185.00, CarrinhoService.calcularTotal(itens), 'o produto com 10 unidades ganha 5% e o com 9 não ganha desconto');
+    }
 }
