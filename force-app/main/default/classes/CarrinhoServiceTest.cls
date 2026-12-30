@@ -47,6 +47,22 @@ private class CarrinhoServiceTest {
     }
 
     @IsTest
+    static void noventaENoveUnidadesTemDozePorCento() {
+        List<CarrinhoService.Item> itens = new List<CarrinhoService.Item>{
+            new CarrinhoService.Item('Caneta', 99, 10)
+        };
+        Assert.areEqual(871.20, CarrinhoService.calcularTotal(itens), 'com 99 unidades o desconto ainda é de 12%');
+    }
+
+    @IsTest
+    static void cemUnidadesTemVintePorCento() {
+        List<CarrinhoService.Item> itens = new List<CarrinhoService.Item>{
+            new CarrinhoService.Item('Caneta', 100, 10)
+        };
+        Assert.areEqual(800.00, CarrinhoService.calcularTotal(itens), 'a partir de 100 unidades o desconto é de 20%');
+    }
+
+    @IsTest
     static void produtosDiferentesNaoSomamParaODesconto() {
         List<CarrinhoService.Item> itens = new List<CarrinhoService.Item>{
             new CarrinhoService.Item('Caneta', 6, 10),
