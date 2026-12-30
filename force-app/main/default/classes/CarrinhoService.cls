@@ -3,6 +3,8 @@ public with sharing class CarrinhoService {
     private static final Decimal DESCONTO_FAIXA_1 = 0.05;
     private static final Integer QUANTIDADE_MINIMA_FAIXA_2 = 50;
     private static final Decimal DESCONTO_FAIXA_2 = 0.12;
+    private static final Integer QUANTIDADE_MINIMA_FAIXA_3 = 100;
+    private static final Decimal DESCONTO_FAIXA_3 = 0.20;
 
     public class Item {
         public String produto;
@@ -32,6 +34,9 @@ public with sharing class CarrinhoService {
     }
 
     private static Decimal percentualDeDesconto(Integer quantidade) {
+        if (quantidade >= QUANTIDADE_MINIMA_FAIXA_3) {
+            return DESCONTO_FAIXA_3;
+        }
         if (quantidade >= QUANTIDADE_MINIMA_FAIXA_2) {
             return DESCONTO_FAIXA_2;
         }
